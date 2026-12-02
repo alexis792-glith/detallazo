@@ -307,7 +307,7 @@
   <main class="container">
     <div class="top-nav">
       <a href="index.html" class="back-btn">← Volver</a>
-      <span class="step-indicator" id="stepBadge">Pregunta 1 de 10</span>
+      <span class="step-indicator" id="stepBadge">Pregunta 1 de 14</span>
     </div>
 
     <div class="progress-track">
@@ -331,7 +331,7 @@
       <div id="couponUnlocked" class="coupon-ticket" style="display: none;">
         <span class="coupon-tag">🎟️ Cupón Desbloqueado</span>
         <div class="coupon-title">Válido por unos besitos</div>
-        <p class="coupon-desc">Canjeable hasta el dia domingo 29 de diciembre.</p>
+        <p class="coupon-desc">Canjeable todas las veces que desees mi amor</p>
         <button class="redeem-btn" id="redeemBtn" onclick="canjearCupon()">Canjear ahora (avisarme)</button>
       </div>
 
@@ -408,11 +408,39 @@
         error: "te lo dije muchas veces, soy demasiado fan de rhcp."
       },
       {
-        pregunta: "10. Última pregunta: ¿qué es lo que más gusta mas de ti?",
+        pregunta: "10. ¿qué es lo que más gusta mas de ti?",
         opciones: ["Tu poto", "tus senos", "tus muslos", "tu carita"],
         correcta: 3,
-        acierto: "¡Premio mayor desbloqueado! 🎟️💋",
+        acierto: "siempre te lo he dicho, que tu carita siempre me enamora",
         error: "no hay nada que ame mas que ver tu carita sonriendo, me encanta"
+      },
+      {
+        pregunta: "11. ¿qué deporte practicaba de pequeño y lo tuve que dejar por una lesión?",
+        opciones: ["boxeo", "tenis", "voleyball", "handball"],
+        correcta: 3,
+        acierto: "una lesion fea en la muñeca me trajo muchos traumas",
+        error: "tuve una lesion fea en mi muñeca y tuve que deja el hand ball"
+      },
+      {
+        pregunta: "12. ¿cuál es mi comida favorita?",
+        opciones: ["pure con huevo", "pollo a la brasa", "chaufa", "causa limeña"],
+        correcta: 0,
+        acierto: "mi comida favorita del universo",
+        error: "siempre ha sido mi comida favorita, aunque la comida de perú me encanta, no hay nada mejor"
+      },
+      {
+        pregunta: "13. ¿qué lesion fea tuve de pequeño jugando futbol?",
+        opciones: ["me rompi el labio", "me disloqué el brazo", "me quebré la muñeca", "me rompieron el tabique de la nariz"],
+        correcta: 0,
+        acierto: "la cicatriz de mi labio, mi marca de guerra",
+        error: "mi marca de guerra la cicatriz abajo de mi labio"
+      },
+      {
+        pregunta: "14. Última pregunta: ¿cual es mi lugar favorito de perú?",
+        opciones: ["san miguel", "puente piedra", "cusco", "salaverry"],
+        correcta: 0,
+        acierto: "¡Premio mayor desbloqueado! 🎟️💋",
+        error: "san miguel tiene un algo que me atrapa"
       }
     ];
 
@@ -476,14 +504,14 @@
       const scoreText = document.getElementById('scoreText');
       
       // Aprueba con 6 o más respuestas correctas
-      if (puntaje >= 9) {
+      if (puntaje >= 13) {
         document.getElementById('resultTitle').textContent = '¡Prueba superada, churrita! 💖';
         scoreText.textContent = `Acertaste ${puntaje} de ${preguntas.length}. Te ganaste tu recompensa oficial:`;
         document.getElementById('couponUnlocked').style.display = 'block';
         guardarCuponEnStorage('Válido por unos besotes');
       } else {
         document.getElementById('resultTitle').textContent = '¡Casi, casi! 🙈';
-        scoreText.textContent = `Sacaste ${puntaje} de ${preguntas.length}. Necesitas al menos 9 para desbloquear el cupón, ¡pero puedes intentarlo de nuevo!`;
+        scoreText.textContent = `Sacaste ${puntaje} de ${preguntas.length}. Necesitas al menos 13 para desbloquear el cupón, ¡pero puedes intentarlo de nuevo!`;
         document.getElementById('retryBtn').style.display = 'block';
       }
     }
